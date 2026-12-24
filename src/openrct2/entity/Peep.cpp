@@ -123,21 +123,6 @@ namespace OpenRCT2
         return type == EntityType::guest || type == EntityType::staff;
     }
 
-    uint8_t Peep::getNextDirection() const
-    {
-        return nextFlags.getDirection();
-    }
-
-    bool Peep::getNextIsSloped() const
-    {
-        return nextFlags.has(PeepNextFlag::isSloped);
-    }
-
-    bool Peep::getNextIsSurface() const
-    {
-        return nextFlags.has(PeepNextFlag::isSurface);
-    }
-
     void Peep::setNextFlags(uint8_t next_direction, bool is_sloped, bool is_surface)
     {
         nextFlags = {};
@@ -1450,21 +1435,6 @@ namespace OpenRCT2
             return true;
         }
         return false;
-    }
-
-    bool Peep::isActionWalking() const
-    {
-        return action == PeepActionType::walking;
-    }
-
-    bool Peep::isActionIdle() const
-    {
-        return action == PeepActionType::idle;
-    }
-
-    bool Peep::isActionInterruptable() const
-    {
-        return isActionIdle() || isActionWalking();
     }
 
     /**
