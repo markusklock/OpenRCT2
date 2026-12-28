@@ -14,6 +14,9 @@
 #include <openrct2/actions/GameActionRegistry.h>
 #include <openrct2/actions/GameCommand.h>
 #include <openrct2/core/EnumUtils.hpp>
+#include <openrct2/entity/EntityRegistry.h>
+#include <openrct2/entity/Guest.h>
+#include <openrct2/entity/Staff.h>
 #include <openrct2/scripting/ScriptEngine.h>
 #include <quickjs.h>
 
@@ -74,6 +77,70 @@ TEST_F(ScriptingTests, MultipleSubscribersToSameEventShouldNotCrash)
 
     // This should NOT crash.
     hookEngine.Call(HookType::intervalTick, arg, false);
+}
+
+TEST_F(ScriptingTests, UsingRemovedEntitiesShouldNotCrash)
+{
+    auto& scriptEngine = static_cast<ScriptEngine&>(_context->GetScriptEngine());
+
+    auto& entities = getGameState().entities;
+    entities.resetAllEntities();
+    auto* guest = entities.createEntity<Guest>();
+    ASSERT_NE(guest, nullptr);
+    guest->outsideOfPark = true;
+    ASSERT_NE(entities.createEntity<Staff>(), nullptr);
+
+    const char* pluginCode = R"(
+        registerPlugin({
+            name: 'test-plugin-removed-entities',
+            version: '1.0.0',
+            authors: ['openrct2-test'],
+            type: 'remote',
+            licence: 'MIT',
+            minApiVersion: 110,
+            targetApiVersion: 110,
+            main: function () {
+                context.subscribe('interval.tick', function (e) {
+                    var guest = map.getAllEntities('guest')[0];
+                    guest.remove();
+                    guest.animation = 'walking';
+                    guest.animationOffset = 1;
+
+                    var staff = map.getAllEntities('staff')[0];
+                    staff.remove();
+                    staff.animation = 'walking';
+                    staff.animationOffset = 1;
+                    e.numCostumes = staff.getCostumeStrings().length;
+
+                    e.finished = true;
+                });
+            }
+        });
+    )";
+
+    scriptEngine.AddNetworkPlugin(pluginCode);
+    scriptEngine.LoadTransientPlugins();
+    scriptEngine.Tick();
+
+    JSContext* ctx = scriptEngine.GetContext();
+    JSValue arg = JS_NewObject(ctx);
+    JS_SetPropertyStr(ctx, arg, "numCostumes", JS_NewInt32(ctx, -1));
+    JS_SetPropertyStr(ctx, arg, "finished", JS_NewBool(ctx, false));
+
+    // This should NOT crash.
+    scriptEngine.GetHookEngine().Call(HookType::intervalTick, arg, true, true);
+
+    int32_t numCostumes = -1;
+    JSValue numCostumesValue = JS_GetPropertyStr(ctx, arg, "numCostumes");
+    JS_ToInt32(ctx, &numCostumes, numCostumesValue);
+    JS_FreeValue(ctx, numCostumesValue);
+    EXPECT_EQ(numCostumes, 0);
+
+    JSValue finishedValue = JS_GetPropertyStr(ctx, arg, "finished");
+    EXPECT_TRUE(JS_ToBool(ctx, finishedValue));
+    JS_FreeValue(ctx, finishedValue);
+
+    JS_FreeValue(ctx, arg);
 }
 
 TEST(ScriptEngineLifetimeTests, UninitialisedContextCanBeDestroyedAfterInitialisedOne)

@@ -977,6 +977,11 @@ namespace OpenRCT2::Scripting
         }
 
         auto* peep = GetGuest(thisVal);
+        if (peep == nullptr)
+        {
+            return JS_UNDEFINED;
+        }
+
         peep->animationType = peep->nextAnimationType = *newType;
 
         auto offset = 0;
@@ -1014,6 +1019,10 @@ namespace OpenRCT2::Scripting
         JS_THROW_IF_GAME_STATE_NOT_MUTABLE();
 
         auto* peep = GetGuest(thisVal);
+        if (peep == nullptr)
+        {
+            return JS_UNDEFINED;
+        }
 
         auto& objManager = GetContext()->GetObjectManager();
         auto* animObj = objManager.GetLoadedObject<PeepAnimationsObject>(peep->animationObjectIndex);

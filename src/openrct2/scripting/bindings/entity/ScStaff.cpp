@@ -159,10 +159,14 @@ namespace OpenRCT2::Scripting
 
     JSValue ScStaff::getCostumeStrings(JSContext* ctx, JSValue thisVal, int argc, JSValue* argv)
     {
-        auto peep = GetStaff(thisVal);
-        auto animPeepType = getAnimationPeepType(peep->assignedStaffType);
-
         JSValue availableCostumes = JS_NewArray(ctx);
+        auto peep = GetStaff(thisVal);
+        if (peep == nullptr)
+        {
+            return availableCostumes;
+        }
+
+        auto animPeepType = getAnimationPeepType(peep->assignedStaffType);
         auto idx = 0;
 
         for (auto& costume : getAvailableCostumeStrings(animPeepType))
@@ -352,6 +356,11 @@ namespace OpenRCT2::Scripting
         JS_THROW_IF_GAME_STATE_NOT_MUTABLE();
 
         auto* peep = GetStaff(thisVal);
+        if (peep == nullptr)
+        {
+            return JS_UNDEFINED;
+        }
+
         auto animationGroups = animationsByStaffType(peep->assignedStaffType);
         auto newType = animationGroups.TryGet(groupKey);
         if (newType == std::nullopt)
@@ -396,6 +405,10 @@ namespace OpenRCT2::Scripting
         JS_THROW_IF_GAME_STATE_NOT_MUTABLE();
 
         auto* peep = GetStaff(thisVal);
+        if (peep == nullptr)
+        {
+            return JS_UNDEFINED;
+        }
 
         auto& objManager = GetContext()->GetObjectManager();
         auto* animObj = objManager.GetLoadedObject<PeepAnimationsObject>(peep->animationObjectIndex);
