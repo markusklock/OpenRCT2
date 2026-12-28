@@ -78,8 +78,11 @@ namespace OpenRCT2::Scripting
         if (it != LitterTypeMap.end())
         {
             auto* litter = GetLitter(thisVal);
-            litter->subType = it->second;
-            litter->invalidate();
+            if (litter != nullptr)
+            {
+                litter->subType = it->second;
+                litter->invalidate();
+            }
         }
         return JS_UNDEFINED;
     }

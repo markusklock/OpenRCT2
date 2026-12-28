@@ -16,6 +16,7 @@
 #include <openrct2/core/EnumUtils.hpp>
 #include <openrct2/entity/EntityRegistry.h>
 #include <openrct2/entity/Guest.h>
+#include <openrct2/entity/Litter.h>
 #include <openrct2/entity/Staff.h>
 #include <openrct2/scripting/ScriptEngine.h>
 #include <quickjs.h>
@@ -89,6 +90,7 @@ TEST_F(ScriptingTests, UsingRemovedEntitiesShouldNotCrash)
     ASSERT_NE(guest, nullptr);
     guest->outsideOfPark = true;
     ASSERT_NE(entities.createEntity<Staff>(), nullptr);
+    ASSERT_NE(entities.createEntity<Litter>(), nullptr);
 
     const char* pluginCode = R"(
         registerPlugin({
@@ -111,6 +113,10 @@ TEST_F(ScriptingTests, UsingRemovedEntitiesShouldNotCrash)
                     staff.animation = 'walking';
                     staff.animationOffset = 1;
                     e.numCostumes = staff.getCostumeStrings().length;
+
+                    var litter = map.getAllEntities('litter')[0];
+                    litter.remove();
+                    litter.litterType = 'vomit';
 
                     e.finished = true;
                 });
