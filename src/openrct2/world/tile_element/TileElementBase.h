@@ -60,30 +60,30 @@ namespace OpenRCT2
 
         void remove();
 
-        TileElementType getType() const
+        constexpr TileElementType getType() const
         {
             return static_cast<TileElementType>((this->type & kTileElementTypeMask) >> 2);
         }
         void setType(TileElementType newType);
 
-        Direction getDirection() const
+        constexpr Direction getDirection() const
         {
             return this->type & kTileElementDirectionMask;
         }
         void setDirection(Direction direction);
         Direction getDirectionWithOffset(uint8_t offset) const;
 
-        bool isLastForTile() const
+        constexpr bool isLastForTile() const
         {
             return (this->flags & TILE_ELEMENT_FLAG_LAST_TILE) != 0;
         }
         void setLastForTile(bool on);
-        bool isGhost() const
+        constexpr bool isGhost() const
         {
             return (this->flags & TILE_ELEMENT_FLAG_GHOST) != 0;
         }
         void setGhost(bool isGhost);
-        bool isInvisible() const
+        constexpr bool isInvisible() const
         {
             return (this->flags & TILE_ELEMENT_FLAG_INVISIBLE) != 0;
         }
@@ -92,13 +92,13 @@ namespace OpenRCT2
         uint8_t getOccupiedQuadrants() const;
         void setOccupiedQuadrants(uint8_t quadrants);
 
-        int32_t getBaseZ() const
+        constexpr int32_t getBaseZ() const
         {
             return baseHeight * kCoordsZStep;
         }
         void setBaseZ(int32_t newZ);
 
-        int32_t getClearanceZ() const
+        constexpr int32_t getClearanceZ() const
         {
             return clearanceHeight * kCoordsZStep;
         }
