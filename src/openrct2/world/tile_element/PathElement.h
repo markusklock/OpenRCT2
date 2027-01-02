@@ -90,7 +90,7 @@ namespace OpenRCT2
         uint8_t getQueueBannerDirection() const;
         void setQueueBannerDirection(uint8_t direction);
 
-        bool isSloped() const
+        constexpr bool isSloped() const
         {
             return flags2.has(FootpathElementFlag::isSloped);
         }
@@ -99,13 +99,13 @@ namespace OpenRCT2
         bool hasJunctionRailings() const;
         void setJunctionRailings(bool hasJunctionRailings);
 
-        Direction getSlopeDirection() const
+        constexpr Direction getSlopeDirection() const
         {
             return slopeDirection;
         }
         void setSlopeDirection(Direction newSlope);
 
-        RideId getRideIndex() const
+        constexpr RideId getRideIndex() const
         {
             return rideIndex;
         }
@@ -114,13 +114,13 @@ namespace OpenRCT2
         ::StationIndex getStationIndex() const;
         void setStationIndex(::StationIndex newStationIndex);
 
-        bool isWide() const
+        constexpr bool isWide() const
         {
             return (type & FOOTPATH_ELEMENT_TYPE_FLAG_IS_WIDE) != 0;
         }
         void setWide(bool isWide);
 
-        bool isQueue() const
+        constexpr bool isQueue() const
         {
             return (type & FOOTPATH_ELEMENT_TYPE_FLAG_IS_QUEUE) != 0;
         }
@@ -131,20 +131,20 @@ namespace OpenRCT2
         bool isBroken() const;
         void setIsBroken(bool isBroken);
 
-        bool isBlockedByVehicle() const
+        constexpr bool isBlockedByVehicle() const
         {
             return flags2.has(FootpathElementFlag::blockedByVehicle);
         }
         void setIsBlockedByVehicle(bool isBlocked);
 
-        uint8_t getEdges() const
+        constexpr uint8_t getEdges() const
         {
             return edgesAndCorners & FOOTPATH_PROPERTIES_EDGES_EDGES_MASK;
         }
         void setEdges(uint8_t newEdges);
         uint8_t getCorners() const;
         void setCorners(uint8_t newCorners);
-        uint8_t getEdgesAndCorners() const
+        constexpr uint8_t getEdgesAndCorners() const
         {
             return edgesAndCorners;
         }

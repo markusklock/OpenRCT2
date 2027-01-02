@@ -249,7 +249,7 @@ namespace OpenRCT2
     struct PeepNextFlags : public FlagHolder<uint8_t, PeepNextFlag>
     {
         static constexpr uint8_t kDirectionMask = 0x03;
-        uint8_t getDirection() const
+        constexpr uint8_t getDirection() const
         {
             return holder & kDirectionMask;
         }
@@ -440,15 +440,15 @@ namespace OpenRCT2
         void updateSpriteBoundingBox();
         void switchToSpecialSprite(uint8_t special_sprite_id);
         void stateReset();
-        [[nodiscard]] uint8_t getNextDirection() const
+        [[nodiscard]] constexpr uint8_t getNextDirection() const
         {
             return nextFlags.getDirection();
         }
-        bool getNextIsSloped() const
+        constexpr bool getNextIsSloped() const
         {
             return nextFlags.has(PeepNextFlag::isSloped);
         }
-        bool getNextIsSurface() const
+        constexpr bool getNextIsSurface() const
         {
             return nextFlags.has(PeepNextFlag::isSurface);
         }
@@ -462,15 +462,15 @@ namespace OpenRCT2
         void formatNameTo(Formatter&) const;
         [[nodiscard]] std::string getName() const;
         bool setName(std::string_view value);
-        bool isActionWalking() const
+        constexpr bool isActionWalking() const
         {
             return action == PeepActionType::walking;
         }
-        bool isActionIdle() const
+        constexpr bool isActionIdle() const
         {
             return action == PeepActionType::idle;
         }
-        bool isActionInterruptable() const
+        constexpr bool isActionInterruptable() const
         {
             return isActionIdle() || isActionWalking();
         }
